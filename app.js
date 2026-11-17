@@ -159,8 +159,20 @@ document.addEventListener("click",async e=>{
  const open=e.target.closest("[data-open]");if(open&&!e.target.closest("[data-menu]")){openProject(open.dataset.open);return}
  const menu=e.target.closest("[data-menu]");if(menu){e.stopPropagation();const p=state.projects.find(x=>x.id===menu.dataset.menu);const choice=prompt(`Proyek: ${p.title}\nKetik: hapus / download / salin link`);if(choice==="hapus"){if(confirm("Hapus proyek ini?")){state.projects=state.projects.filter(x=>x.id!==p.id);persistLocal();render()}}else if(choice==="download"){openProject(p.id);setTimeout(downloadPdf,100)}else if(choice==="salin link"){state.project=p;copyLink()}return}
  const del=e.target.closest("[data-delete-asset]");if(del){if(confirm("Hapus gambar ini dari Unggahan?"))deleteAsset(del.dataset.deleteAsset);return}
- const act=e.target.closest("[data-action]");if(act&&act.dataset.action==="prev-preview"){state.slideIndex=Math.max(0,state.slideIndex-1);renderModal()}if(act&&act.dataset.action==="next-preview"){state.slideIndex=Math.min(state.project.slides.length-1,state.slideIndex+1);renderModal()}
- if(act&&act.dataset.action==="save")saveNow();if(act&&act.dataset.action==="download")downloadPdf();if(act&&act.dataset.action==="copy-link")copyLink();
+ const act=e.target.closest("[data-action]");
+ if(act){
+  const name=act.dataset.action;
+  // Tombol pada beranda dan halaman Unggahan tidak berada di editor,
+  // sehingga harus ditangani oleh event listener global.
+  if(!act.closest(".editor") && (name==="new" || name==="upload" || name==="home")){
+   e.preventDefault(); action(name); return;
+  }
+  if(name==="prev-preview"){state.slideIndex=Math.max(0,state.slideIndex-1);renderModal();return}
+  if(name==="next-preview"){state.slideIndex=Math.min(state.project.slides.length-1,state.slideIndex+1);renderModal();return}
+  if(name==="save"){saveNow();return}
+  if(name==="download"){downloadPdf();return}
+  if(name==="copy-link"){copyLink();return}
+ }
 });
 $("#file-picker").addEventListener("change",async e=>{
  const files=[...e.target.files];for(const f of files){const asset=await uploadAsset(f);if(asset&&state.uploadTarget?.kind!=="library")chooseAsset(asset)}
