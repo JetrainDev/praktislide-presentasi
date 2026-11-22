@@ -1,29 +1,27 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171717">
-  <title>Praktislide.Presentasi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202020"><title>Praktislide.Presentasi</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="app">
-    <header class="topbar">
-      <a class="brand" href="#" data-action="home"><span class="brand-mark">P</span><span>Praktislide<span class="brand-dot">.</span>Presentasi</span></a>
-      <div class="top-actions"><span id="sync-state" class="sync-state">Mode lokal</span><button class="icon-btn mobile-only" data-action="home" aria-label="Beranda">⌂</button></div>
-    </header>
-    <main id="view"></main>
-    <div id="toast" class="toast" role="status"></div>
-    <input id="file-picker" type="file" accept="image/*" hidden multiple>
+<header id="topbar" class="topbar">
+  <button id="backBtn" class="back" aria-label="Kembali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+  <input id="projectName" class="project-name" value="Praktislide.Presentasi" aria-label="Judul proyek" readonly>
+  <div id="tools" class="tools" hidden>
+    <button data-cmd="undo" title="Urungkan">↶</button><button data-cmd="redo" title="Ulangi">↷</button>
+    <button data-cmd="fullscreen" title="Layar penuh">⛶</button><button class="export" data-cmd="export">Ekspor</button>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+</header>
+<main id="app"></main>
+<nav id="bottomNav" class="bottom-nav">
+  <button data-tab="projects" class="active"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="M8 12h16M8 17h10"/></svg><span>Proyek</span></button>
+  <button data-tab="uploads"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="19" rx="2"/><path d="M9 8V5h18v19M8 22l6-6 5 5 3-3 5 6"/></svg><span>Unggahan</span></button>
+  <button data-tab="account"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5"/><path d="M5 28c1-7 5-10 11-10s10 3 11 10z"/></svg><span>Akun</span></button>
+  <button data-tab="settings"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 3h6l1 4 3 1 4-2 3 5-3 3v4l3 3-3 5-4-2-3 1-1 4h-6l-1-4-3-1-4 2-3-5 3-3v-4l-3-3 3-5 4 2 3-1z"/><circle cx="16" cy="16" r="4"/></svg><span>Pengaturan</span></button>
+</nav>
+<div id="modal" class="modal-root" hidden></div>
+<input id="picker" type="file" accept="image/*" multiple hidden>
+<script src="app.js"></script>
+</body></html>

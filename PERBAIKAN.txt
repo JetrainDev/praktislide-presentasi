@@ -1,0 +1,15 @@
+Praktislide — catatan perbaikan lanjutan
+
+1. Sistem slide memakai basis logis 1280 × 720 (16:9). Canvas editor dan presentasi dihitung dari ruang yang tersedia dengan aspect-ratio 16/9, sehingga elemen yang menggunakan koordinat persentase tetap proporsional.
+2. Thumbnail slide dan kartu pratinjau proyek dipaksa memakai rasio 16:9.
+3. Kartu pilihan Background, Ornamen, dan Teks memakai grid 3 kolom, rasio 16:9, batas tinggi berdasarkan baris editor, serta scroll internal.
+4. Pilihan gambar di Background memperbarui background slide aktif dan langsung dirender ulang pada canvas serta thumbnail.
+5. Kotak teks layout memakai tinggi bounding-box tetap, overflow tersembunyi, dan pencarian ukuran font otomatis berdasarkan ruang aktual. Ukuran font diskalakan dari lebar canvas logis.
+6. Ekspor PDF menggunakan halaman landscape 16:9 dan mengekspor paket layout teks, gambar slot teks, ornamen, dan objek slide.
+7. Ekspor PPTX memakai koordinat slide wide 13.333 × 7.5 inci, memetakan posisi dan ukuran layout dari persentase slide, termasuk gambar background.
+8. Fungsi resize menjalankan ulang auto-fit teks saat ukuran viewport berubah.
+
+Catatan pengujian:
+- app.js telah diperiksa dengan `node --check` dan lolos pemeriksaan sintaks.
+- Uji visual lintas browser/perangkat dan uji ekspor PDF/PPTX perlu dilakukan di browser pengguna. Ekspor PPTX tetap membutuhkan koneksi internet untuk memuat PptxGenJS dari CDN.
+- Penyimpanan tetap mengikuti sistem lokal browser yang sudah ada; file ini tidak menambahkan sinkronisasi cloud.
