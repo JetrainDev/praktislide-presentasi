@@ -1,15 +1,35 @@
-Praktislide — catatan perbaikan lanjutan
+PEMBARUAN GALERI PRAKTISLIDE
 
-1. Sistem slide memakai basis logis 1280 × 720 (16:9). Canvas editor dan presentasi dihitung dari ruang yang tersedia dengan aspect-ratio 16/9, sehingga elemen yang menggunakan koordinat persentase tetap proporsional.
-2. Thumbnail slide dan kartu pratinjau proyek dipaksa memakai rasio 16:9.
-3. Kartu pilihan Background, Ornamen, dan Teks memakai grid 3 kolom, rasio 16:9, batas tinggi berdasarkan baris editor, serta scroll internal.
-4. Pilihan gambar di Background memperbarui background slide aktif dan langsung dirender ulang pada canvas serta thumbnail.
-5. Kotak teks layout memakai tinggi bounding-box tetap, overflow tersembunyi, dan pencarian ukuran font otomatis berdasarkan ruang aktual. Ukuran font diskalakan dari lebar canvas logis.
-6. Ekspor PDF menggunakan halaman landscape 16:9 dan mengekspor paket layout teks, gambar slot teks, ornamen, dan objek slide.
-7. Ekspor PPTX memakai koordinat slide wide 13.333 × 7.5 inci, memetakan posisi dan ukuran layout dari persentase slide, termasuk gambar background.
-8. Fungsi resize menjalankan ulang auto-fit teks saat ukuran viewport berubah.
+- Pilihan Background disusun menjadi grid 3 kolom dengan kartu Unggah dan sembilan preset visual.
+- Pilihan Ornamen menampilkan komposisi dekorasi sudut, bingkai, lengkung samping, diagonal, gelombang, dan asimetris mengikuti referensi.
+- Pilihan Teks menampilkan pratinjau layout teks dan slot gambar seperti referensi.
+- Screenshot referensi yang diberikan disertakan pada folder reference.
+- File utama: index.html, app.js, style.css.
 
-Catatan pengujian:
-- app.js telah diperiksa dengan `node --check` dan lolos pemeriksaan sintaks.
-- Uji visual lintas browser/perangkat dan uji ekspor PDF/PPTX perlu dilakukan di browser pengguna. Ekspor PPTX tetap membutuhkan koneksi internet untuk memuat PptxGenJS dari CDN.
-- Penyimpanan tetap mengikuti sistem lokal browser yang sudah ada; file ini tidak menambahkan sinkronisasi cloud.
+
+Perbaikan lanjutan:
+- Background canvas dirender melalui layer khusus non-interaktif pada mode edit dan presentasi.
+- Mapping slot ornamen menggunakan bentuk yang didefinisikan per slot/layout, bukan pola bentuk berulang berdasarkan urutan.
+- Validasi layout mencegah slot lama diproses setelah layout berubah.
+
+Fitur tambahan (29 November 2026):
+A. Sistem ornamen berbasis aset referensi:
+- Kategori Unggah Gambar berisi lima template slot gambar dari arsip Ornamen .zip.
+- Kategori Tetap berisi empat ornamen statis dari arsip Ornamen .zip.
+- Slot gambar dapat diisi melalui unggahan baru atau memilih aset dari unggahan sebelumnya.
+- Layer ornamen dirender di bawah teks pada canvas edit dan presentasi.
+B. Salin/Tempel paket ornamen:
+- Tombol Salin berada di samping tombol hapus pada thumbnail slide aktif.
+- Tombol Tempel tersedia di awal daftar template kategori Unggah Gambar.
+C. Edit teks:
+- Pemilih warna teks dengan swatch dan input warna kustom.
+- Teks Highlight memiliki status ON/OFF dan pilihan warna highlight.
+- Pengaturan tersimpan pada data slide dan dipakai saat render canvas/presentasi.
+- Ekspor PPTX ikut menyertakan template ornamen dan warna highlight.
+
+
+Revisi ornamen lanjutan:
+- Galeri ornamen disatukan tanpa tab/kategori Unggah Gambar dan Tetap.
+- Tombol Tempel menjadi kartu pertama dengan ukuran/aspect ratio yang sama dengan pilihan ornamen.
+- Hanya template bertipe upload yang memiliki slot interaktif; template statis tetap berupa gambar dekorasi tanpa tombol plus.
+- Gambar yang diunggah ke slot memakai clipping mask khusus per slot/template agar mengikuti siluet ornamen, termasuk sudut bulat, lengkung, kartu bertumpuk, dan segitiga.

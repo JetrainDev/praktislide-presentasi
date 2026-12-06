@@ -260,3 +260,242 @@ html,body{min-height:100%;overflow-x:hidden}
 @media print{
   .slide,.canvas,.project-preview,.thumb,.choice{aspect-ratio:16/9 !important}
 }
+
+
+/* === PATCH: readable canvas, safe ornament zones and decorative silhouettes === */
+.text-layout-box{
+  z-index:2;
+  overflow:hidden !important;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  padding:5px 8px;
+  min-width:0;
+  user-select:text;
+  -webkit-user-select:text;
+}
+.text-layout-box:focus{outline:1px dashed rgba(70,110,160,.45)}
+.ornament-slot{
+  z-index:3;
+  border:0;
+  background:rgba(110,125,145,.22);
+  overflow:hidden;
+  box-shadow:0 3px 12px rgba(25,35,55,.12);
+}
+.ornament-slot.filled{background:transparent;box-shadow:none}
+.ornament-slot img{pointer-events:none}
+.ornament-slot.shape-curve{border-radius:58% 42% 64% 36% / 40% 58% 42% 60%}
+.ornament-slot.shape-triangle{clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
+.ornament-slot.shape-circle{border-radius:50%}
+.ornament-slot.shape-arc{border-radius:100% 0 100% 0}
+.ornament-slot:not(.filled) span{color:#fff;text-shadow:0 1px 4px #27364c}
+.thumb-slot.shape-curve{border-radius:58% 42% 64% 36% / 40% 58% 42% 60%}
+.thumb-slot.shape-triangle{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.thumb-slot.shape-circle{border-radius:50%}
+.thumb-slot.shape-arc{border-radius:100% 0 100% 0}
+.canvas{isolation:isolate}
+.canvas .add-marker{z-index:6}
+.presentation .canvas{pointer-events:auto}
+
+
+/* Selector gallery refined to follow the supplied Praktislide references */
+.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:14px 22px 22px}
+.gallery .choice{min-height:0;aspect-ratio:1.35;border-radius:5px;box-shadow:none;padding:0}
+.gallery .upload-choice{background:#fff;border:0;display:grid;place-items:center}
+.gallery .upload-choice .mini{font-size:22px;font-weight:700;line-height:1.15}
+.gallery .upload-choice .mini:before{content:"＋";display:block;font:700 64px/1 Arial,sans-serif}
+.gallery .asset-choice img{width:100%;height:100%;object-fit:cover}
+.gallery .asset-choice small{position:absolute;left:0;right:0;bottom:0;background:#0008;color:#fff;padding:3px;font-size:10px}
+.preset-choice{overflow:hidden;background:#fff}
+.preset-choice .preset-art{position:absolute;inset:0;display:block}
+.preset-choice.wave-yellow .preset-art{background:#ffc914}
+.preset-choice.wave-yellow .preset-art:after{content:"";position:absolute;left:-5%;right:-5%;height:55%;bottom:-9%;background:#ff2118;border-radius:48% 52% 0 0/30% 35% 0 0;transform:rotate(-3deg)}
+.preset-choice.wave-blue .preset-art{background:#6f8df4}
+.preset-choice.wave-blue .preset-art:after{content:"";position:absolute;left:-5%;right:-5%;height:54%;bottom:-10%;background:#063bd5;border-radius:48% 52% 0 0/30% 35% 0 0;transform:rotate(-2deg)}
+.preset-choice.soft-pink .preset-art{background:#f8dcff}
+.preset-choice.soft-pink .preset-art:after{content:"";position:absolute;left:-8%;right:-8%;height:56%;bottom:-8%;background:#df8cf0;border-radius:45% 55% 0 0/28% 35% 0 0}
+.preset-choice.purple .preset-art{background:linear-gradient(135deg,#fff 0%,#6f00ef 100%)}
+.preset-choice.cyan .preset-art{background:linear-gradient(180deg,#00dce8,#00dce8)}
+.preset-choice.green .preset-art{background:linear-gradient(180deg,#00ed73,#00ed73)}
+.preset-choice.red-wave .preset-art{background:#ff101b}
+.preset-choice.red-wave .preset-art:after{content:"";position:absolute;left:-5%;right:-5%;height:18%;bottom:-7%;background:#fff;border-radius:50% 50% 0 0}
+.preset-choice.ice .preset-art{background:linear-gradient(60deg,#dffdf6 0 28%,#c9e5fb 29% 72%,#dffdf6 73%)}
+.preset-choice.paper .preset-art{background:linear-gradient(180deg,#fff,#e9edf4)}
+.gallery.ornament{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ornament-choice{display:flex!important;flex-direction:column;justify-content:space-between!important;padding:0 0 6px!important;background:#fff}
+.ornament-choice small{font-size:12px;color:#222}
+.ornament-art{position:relative;display:block;width:100%;height:calc(100% - 20px);min-height:68px;background:#fff;overflow:hidden}
+.ornament-art i,.ornament-art b{position:absolute;display:block;background:#c9c9c9}
+.ornament-art i:nth-child(1){left:-8%;top:-12%;width:28%;height:48%;border-radius:0 0 35% 0}
+.ornament-art i:nth-child(2){right:-8%;top:-12%;width:28%;height:40%;border-radius:0 0 0 38%}
+.ornament-art i:nth-child(3){left:-8%;bottom:-14%;width:29%;height:43%;border-radius:0 55% 0 0}
+.ornament-art i:nth-child(4){right:-8%;bottom:-14%;width:29%;height:43%;border-radius:55% 0 0 0}
+.art-frame:before,.art-frame:after{content:"";position:absolute;border:5px solid #c9c9c9;inset:8% 7%;border-radius:3px}
+.art-frame:after{inset:14% 13%;border-width:2px}
+.art-frame i{display:none}
+.art-bottom i:nth-child(1){display:none}.art-bottom i:nth-child(2){display:none}
+.art-bottom i:nth-child(3),.art-bottom i:nth-child(4){width:30%;height:38%;bottom:-7%}
+.art-diagonal:before,.art-diagonal:after{content:"";position:absolute;width:48%;height:18%;background:#c9c9c9;transform:rotate(-36deg)}
+.art-diagonal:before{left:-10%;top:5%}.art-diagonal:after{right:-12%;bottom:8%}
+.art-side i:nth-child(1),.art-side i:nth-child(3){left:-18%;top:25%;width:42%;height:52%;border-radius:50%}
+.art-side i:nth-child(2),.art-side i:nth-child(4){right:-18%;top:25%;width:42%;height:52%;border-radius:50%}
+.art-collage i:nth-child(1){width:30%;height:48%;border-radius:0 0 45% 0}
+.art-collage i:nth-child(2){width:24%;height:34%;border-radius:0 0 0 45%}
+.art-top i:nth-child(1),.art-top i:nth-child(2){height:50%;width:35%;top:-25%;border-radius:0 0 40% 0}
+.art-top i:nth-child(2){left:auto;right:0;transform:scaleX(-1)}
+.art-top i:nth-child(3),.art-top i:nth-child(4){display:none}
+.art-wave:before{content:"";position:absolute;left:-5%;right:-5%;bottom:-20%;height:55%;background:#c9c9c9;border-radius:50% 50% 0 0}
+.art-wave i{display:none}
+.art-asym i:nth-child(1){width:24%;height:48%;border-radius:0 0 50% 0}
+.art-asym i:nth-child(2),.art-asym i:nth-child(3){display:none}
+.art-asym i:nth-child(4){width:35%;height:42%;right:-12%;bottom:-10%;border-radius:60% 0 0 0}
+.text-layout-choice{background:#fff}
+.text-layout-preview{position:relative;display:block;width:100%;height:calc(100% - 20px);min-height:68px;background:#fff;border:0;overflow:hidden}
+.text-layout-preview .text-preview-box{position:absolute;display:block;background:repeating-linear-gradient(to bottom,#333 0 1px,transparent 1px 4px);border:0;opacity:.9}
+.text-layout-preview .text-preview-box.role-title{background:repeating-linear-gradient(to bottom,#222 0 2px,transparent 2px 5px)}
+.text-layout-preview .text-preview-slot{position:absolute;display:block;background:#c9c9c9;color:transparent;border:0;border-radius:8px}
+.preview-title-body .text-preview-box.role-title{height:14%!important}
+.preview-title-body .text-preview-box.role-body{background:repeating-linear-gradient(to bottom,#333 0 1px,transparent 1px 4px)}
+.text-layout-choice small{font-size:12px;color:#222}
+.ornament-slot{z-index:1;pointer-events:auto}
+.text-layout-box{z-index:2}
+.canvas .canvas-item{z-index:4}
+
+@media(max-width:700px){.gallery,.gallery.ornament{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px 22px 18px}.ornament-art,.text-layout-preview{min-height:58px}}
+
+/* Organic ornament placeholders on the slide canvas, echoing the corner compositions */
+.ornament-slot{background:#c9c9c9b8;border:0;border-radius:0}
+.ornament-slot span{font:700 clamp(18px,4vw,42px)/1 Arial,sans-serif;text-shadow:none;color:#fff}
+.ornament-slot.shape-curve{border-radius:48% 8% 48% 8%}
+.ornament-slot.shape-triangle{clip-path:polygon(0 0,100% 0,0 100%);border-radius:0}
+.ornament-slot.shape-circle{border-radius:50%}
+.ornament-slot.shape-arc{border-radius:70% 70% 0 0}
+.ornament-slot.filled{background:transparent}
+.ornament-slot.filled img{object-fit:cover}
+
+
+/* Canvas background is an independent, non-interactive layer.
+   It cannot cover editor controls and is rendered identically in edit/presentation modes. */
+.canvas{background:transparent!important;isolation:isolate}
+.canvas-background{
+  position:absolute;inset:0;z-index:0;display:block;overflow:hidden;
+  pointer-events:none;background-color:#c9e5fb;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.canvas-background img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;user-select:none}
+.canvas>.text-layout-box{z-index:2}
+.canvas>.canvas-item{z-index:3}
+.canvas>.ornament-slot{z-index:4}
+.canvas>.add-marker{z-index:7}
+.canvas .text-layout-box{position:absolute}
+
+/* Refined ornament silhouettes: soft, asymmetric corner shapes and fine frame strokes. */
+.ornament-slot{border:0!important;background:#c9c9c9!important;overflow:hidden;box-shadow:none!important}
+.ornament-slot:not(.filled) span{position:relative;z-index:1;color:#fff;font-size:clamp(18px,3.8cqw,42px);text-shadow:none}
+.ornament-slot.shape-soft-corner{border-radius:0 0 34% 0!important}
+.ornament-slot.shape-arc{border-radius:0 0 0 70%!important}
+.ornament-slot.shape-quarter{border-radius:0 100% 0 0!important}
+.ornament-slot.shape-round-block{border-radius:20% 18% 0 0!important}
+.ornament-slot.shape-diagonal{clip-path:polygon(0 0,100% 0,0 100%);border-radius:0!important}
+.ornament-slot.shape-side-curve{border-radius:0 52% 52% 0!important}
+.ornament-slot.shape-line{background:transparent!important;border:4px solid #c9c9c9!important;border-radius:2px!important}
+.ornament-slot.shape-line span{display:none}
+.ornament-slot.shape-wave{clip-path:none;border-radius:50% 50% 0 0 / 24% 24% 0 0!important}
+.ornament-slot.filled{background:transparent!important;border:0!important;clip-path:none!important;border-radius:0!important}
+.ornament-slot.filled img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-slot.shape-soft-corner{border-radius:0 0 34% 0}
+.thumb-slot.shape-arc{border-radius:0 0 0 70%}
+.thumb-slot.shape-quarter{border-radius:0 100% 0 0}
+.thumb-slot.shape-round-block{border-radius:20% 18% 0 0}
+.thumb-slot.shape-diagonal{clip-path:polygon(0 0,100% 0,0 100%)}
+.thumb-slot.shape-side-curve{border-radius:0 52% 52% 0}
+.thumb-slot.shape-line{background:transparent;border:2px solid #c9c9c9}
+.thumb-slot.shape-wave{border-radius:50% 50% 0 0 / 24% 24% 0 0}
+
+
+/* Praktislide: uploaded/static ornament templates */
+.canvas{isolation:isolate;background:transparent!important}
+.canvas-background{z-index:0!important;pointer-events:none}
+.canvas .ornament-template-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1;pointer-events:none;user-select:none}
+.canvas .template-slot{position:absolute;z-index:2;padding:0;margin:0;border:0;background:transparent;overflow:hidden;cursor:pointer}
+.canvas .template-slot.filled{background:transparent}
+.canvas .template-slot img{display:block;width:100%;height:100%;object-fit:cover}
+.canvas .text-layout-box{z-index:5;position:absolute}
+.canvas .text-layout-slot{z-index:4}
+.canvas .canvas-item{z-index:4}
+.canvas .add-marker{z-index:8}
+.thumb-mini .thumb-ornament-template{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.thumb-mini .thumb-ornament-fill{position:absolute;object-fit:cover;z-index:1}
+.thumb-actions{position:absolute;z-index:6;right:-5px;top:-8px;display:flex;gap:3px;align-items:center}
+.thumb-actions .thumb-delete{position:static;width:24px;height:24px}
+.thumb-copy{height:24px;padding:0 7px;border:1px solid #fff;border-radius:12px;background:#2469bd;color:#fff;font-size:10px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px #0005}
+.ornament-categories{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ornament-categories button{min-height:36px;border:1px solid #c8c8c8;border-radius:6px;background:#fff;color:#222;font-weight:700}
+.ornament-categories button.active{background:#292929;color:#fff;border-color:#292929}
+.paste-ornament{grid-column:1/-1;aspect-ratio:auto;min-height:42px;background:#f4f7fb;border:1px dashed #8a9bb1;font-weight:700}
+.paste-ornament:disabled{opacity:.45}
+.ornament-template-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ornament-template-choice{aspect-ratio:16/9;min-height:0;padding:3px;display:flex;flex-direction:column;gap:3px}
+.ornament-template-choice img{width:100%;height:calc(100% - 17px);object-fit:contain;background:#e7e7e7}
+.ornament-template-choice small{font-size:10px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.text-edit-controls{grid-column:1/-1;background:#fff;border-radius:7px;padding:10px;display:flex;flex-direction:column;gap:8px;color:#222}
+.text-control-label{font-size:13px;font-weight:700}
+.text-color-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.text-color-swatch,.highlight-swatch{width:25px;height:25px;border:2px solid #bbb;border-radius:50%;background:var(--swatch);padding:0}
+.text-color-swatch.selected,.highlight-swatch.selected{outline:2px solid #287bd0;outline-offset:2px}
+.text-color-row input[type=color]{width:31px;height:29px;padding:1px;border:1px solid #aaa;border-radius:5px;background:#fff}
+.highlight-toggle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.highlight-toggle b{margin-left:auto;padding:3px 9px;border-radius:12px;background:#e7e7e7;font-size:11px}
+.highlight-toggle input:checked~b{background:#d7f2df;color:#166534}
+.highlight-colors{display:flex;flex-direction:column;gap:7px;font-size:12px}
+@media(max-width:560px){.ornament-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.text-color-row{gap:10px}}
+
+.thumb-mini .thumb-ornament-template{z-index:0}.thumb-mini b,.thumb-mini small{position:relative;z-index:2}
+
+
+/* Ornament picker: one continuous gallery, with Tempel sized exactly like a template tile. */
+.ornament-categories{display:none!important}
+.ornament-template-grid{
+  grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;align-items:stretch;
+}
+.ornament-template-choice,
+.paste-ornament-tile{
+  box-sizing:border-box;width:100%;min-width:0;aspect-ratio:16/9;min-height:0;
+  padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  gap:3px;border-radius:7px;overflow:hidden;
+}
+.ornament-template-choice img{width:100%;height:calc(100% - 17px);min-height:0;object-fit:contain;background:#e7e7e7}
+.ornament-template-choice small{display:block;width:100%;height:14px;flex:0 0 14px;font-size:10px;line-height:14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paste-ornament-tile{background:#fff;border:1px dashed #9aa5b1;color:#252525}
+.paste-ornament-tile .paste-tile-icon{display:flex;align-items:center;justify-content:center;flex:1;font-size:clamp(20px,3vw,32px);font-weight:400;line-height:1}
+.paste-ornament-tile:disabled{opacity:.42;cursor:not-allowed}
+.paste-ornament-tile:not(:disabled):hover{border-color:#3977bd;background:#f3f7fc}
+
+/* Uploaded artwork is clipped to the actual silhouette of each template slot.
+   The same masks are shared by the editor canvas and slide thumbnails. */
+.canvas .template-slot{overflow:hidden!important}
+.canvas .template-slot img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;clip-path:inherit}
+.thumb-mini .thumb-ornament-fill{object-fit:cover;object-position:center;clip-path:inherit}
+
+/* Template 1: overlapping paper tabs with a curved lower-left accent. */
+.slot-upload-1-0{clip-path:polygon(8% 0,100% 0,100% 100%,0 100%,0 18%)!important;border-radius:0 0 0 12%!important}
+.slot-upload-1-1{clip-path:circle(72% at 0 100%)!important}
+.slot-upload-1-2{clip-path:polygon(0 0,100% 0,100% 100%,12% 100%,0 82%)!important;border-radius:0 0 10% 0!important}
+
+/* Template 2: rounded quarter-card shapes. */
+.slot-upload-2-0{clip-path:inset(0 round 0 0 42% 0)!important}
+.slot-upload-2-1{clip-path:inset(0 round 0 0 0 42%)!important}
+.slot-upload-2-2{clip-path:inset(0 round 0 42% 0 0)!important}
+.slot-upload-2-3{clip-path:inset(0 round 42% 0 0 0)!important}
+
+/* Template 3: neat layered rounded cards. */
+.slot-upload-3-0,.slot-upload-3-1,.slot-upload-3-2,.slot-upload-3-3{clip-path:inset(0 round 12% 12% 10% 10%)!important}
+
+/* Template 4: two large soft-corner blocks at the bottom. */
+.slot-upload-4-0,.slot-upload-4-1{clip-path:inset(0 round 18% 18% 4% 4%)!important}
+
+/* Template 5: intentionally angular paper shards, matching the supplied artwork. */
+.slot-upload-5-0{clip-path:polygon(0 0,100% 18%,76% 100%,0 72%)!important}
+.slot-upload-5-1{clip-path:polygon(0 18%,100% 0,100% 72%,24% 100%)!important}
+.slot-upload-5-2{clip-path:polygon(0 0,100% 22%,62% 100%,0 100%)!important}
+.slot-upload-5-3{clip-path:polygon(38% 0,100% 0,100% 100%,0 78%)!important}
