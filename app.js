@@ -460,8 +460,27 @@ function modal(html){const m=$("#modal");m.hidden=false;m.innerHTML=`<div class=
 function closeModal(){$("#modal").hidden=true}
 function confirmModal(title,desc,yes){modal(`<h2>${safe(title)}</h2><p>${safe(desc)}</p><button class="danger" id="confirmYes">Ya, lanjutkan</button><button class="secondary" id="confirmNo">Batal</button>`);$("#confirmYes").onclick=()=>{closeModal();yes()};$("#confirmNo").onclick=closeModal}
 function exportModal(){saveProject();modal(`<div class="preview" style="${bgStyle(current().bg)}"><strong>${safe(current().title||project.title)}</strong></div><h2>Ekspor presentasi</h2><button id="saveOnly">Simpan saja</button><button id="exportPdf">Download PDF</button><button id="exportPptx">Download PPTX</button><button id="copyLink">Salin link</button><button class="secondary" id="closeExport">Kembali</button>`);$("#saveOnly").onclick=()=>{saveProject();closeModal();toast("Proyek tersimpan dan kembali ke beranda.");goHome()};$("#exportPdf").onclick=downloadPDF;$("#exportPptx").onclick=downloadPPTX;$("#copyLink").onclick=shareModal;$("#closeExport").onclick=closeModal}
-function shareModal(){modal(`<h2>Salin link presentasi</h2><p>Pilih apakah orang lain hanya dapat melihat atau boleh mengedit salinannya.</p><select id="shareMode"><option value="view">Terkunci — hanya melihat</option><option value="edit">Bisa diedit oleh siapa pun yang memiliki link</option></select><button id="copyShare">Salin link pendek</button><button class="secondary" id="cancelShare">Kembali</button>`);$("#copyShare").onclick=async()=>{const button=$("#copyShare");button.disabled=true;button.textContent="Membuat link...";const mode=$("#shareMode").value;const payload=btoa(unescape(encodeURIComponent(JSON.stringify(project))));const longUrl=location.href.split("?")[0]+"?shared="+encodeURIComponent(payload)+"&mode="+mode;try{const response=await fetch("https://da.gd/s?url="+encodeURIComponent(longUrl));if(!response.ok)throw new Error("Layanan pemendek link tidak merespons");const shortUrl=(await response.text()).trim();if(!/^https:\/\//i.test(shortUrl)||shortUrl.length>100)throw new Error("Respons link pendek tidak valid");await navigator.clipboard.writeText(shortUrl);closeModal();toast("Link pendek berhasil disalin.")}catch(error){button.disabled=false;button.textContent="Coba salin link panjang";modal(`<h2>Link presentasi</h2><p>Layanan link pendek tidak tersedia saat ini. Link panjang tetap dapat digunakan.</p><input id="shareText" value="${safe(longUrl)}"><button id="selectLink">Salin link panjang</button><button class="secondary" id="cancelShare">Kembali</button>`);$("#selectLink").onclick=async()=>{const field=$("#shareText");field.select();try{await navigator.clipboard.writeText(longUrl);toast("Link panjang disalin.");closeModal()}catch{document.execCommand("copy");toast("Link dipilih untuk disalin.")}};$("#cancelShare").onclick=closeModal}};$("#cancelShare").onclick=closeModal}
-function exportSlideMarkup(s){
+function shareModal(){
+  modal(`<h2>Salin link presentasi</h2><p>Pilih apakah orang lain hanya dapat melihat atau boleh mengedit salinannya.</p><select id="shareMode"><option value="view">Terkunci — hanya melihat</option><option value="edit">Bisa diedit oleh siapa pun yang memiliki link</option></select><button id="copyShare">Salin link pendek</button><button class="secondary" id="cancelShare">Kembali</button>`);
+  $("#copyShare").onclick=async()=>{
+    const button=$("#copyShare");button.disabled=true;button.textContent="Membuat link…";
+    try{
+      const response=await fetch("https://rbqhyovqcdlzfnoeruet.supabase.co/functions/v1/short-links",{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({project,mode:$("#shareMode").value})
+      });
+      const result=await response.json();
+      if(!response.ok||!result.code)throw new Error(result.error||"Gagal membuat link");
+      const shortUrl=location.origin+location.pathname+"?s="+encodeURIComponent(result.code);
+      await navigator.clipboard.writeText(shortUrl);
+      closeModal();toast("Link pendek berhasil disalin.");
+    }catch(error){
+      console.error("Share link:",error);button.disabled=false;button.textContent="Coba lagi";
+      toast(error.message||"Link gagal dibuat. Periksa koneksi internet.");
+    }
+  };
+  $("#cancelShare").onclick=closeModal;
+}
+async function exportSlideMarkup(s){
   const layout=getTextLayout(s.textLayout||"title-body");
   const boxes=s.textBoxes||[];
   const text=layout.boxes.map((box,i)=>{
@@ -557,7 +576,23 @@ $("#topbar").addEventListener("click",e=>{let c=e.target.closest("[data-cmd]")?.
 $("#bottomNav").addEventListener("click",e=>{let b=e.target.closest("[data-tab]");if(b){activeMenu=null;setPage(b.dataset.tab)}});
 $("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))closeModal()});
 document.addEventListener("click",e=>{if(activeMenu&&!e.target.closest(".project-card,.asset-card")){activeMenu=null;if(page==="projects")renderProjects();if(page==="uploads")renderUploads()}});
-const shared=new URLSearchParams(location.search).get("shared");
-if(shared){try{project=JSON.parse(decodeURIComponent(escape(atob(shared))));page="editor";let mode=new URLSearchParams(location.search).get("mode");sharedReadOnly=(mode!=="edit");if(sharedReadOnly)toast("Mode hanya melihat — pengeditan dinonaktifkan.");else toast("Mode edit — perubahan tersimpan sebagai salinan lokal.");}catch{toast("Link proyek tidak valid atau rusak.")}}
-render();
+async function bootSharedLink(){
+  const params=new URLSearchParams(location.search);
+  const code=params.get("s");
+  if(code){
+    try{
+      const response=await fetch("https://rbqhyovqcdlzfnoeruet.supabase.co/functions/v1/short-links?code="+encodeURIComponent(code));
+      const result=await response.json();
+      if(!response.ok||!result.project)throw new Error(result.error||"Link tidak ditemukan");
+      project=result.project;page="editor";sharedReadOnly=result.mode!=="edit";
+      if(sharedReadOnly)toast("Mode hanya melihat — pengeditan dinonaktifkan.");
+      else toast("Mode edit — perubahan tersimpan sebagai salinan lokal.");
+    }catch(error){console.error("Open shared link:",error);toast(error.message||"Link presentasi tidak valid.");}
+  }else{
+    const shared=params.get("shared");
+    if(shared){try{project=JSON.parse(decodeURIComponent(escape(atob(shared))));page="editor";let mode=params.get("mode");sharedReadOnly=(mode!=="edit");if(sharedReadOnly)toast("Mode hanya melihat — pengeditan dinonaktifkan.");else toast("Mode edit — perubahan tersimpan sebagai salinan lokal.");}catch{toast("Link proyek lama tidak valid atau rusak.")}}
+  }
+  render();
+}
+bootSharedLink();
 })();
