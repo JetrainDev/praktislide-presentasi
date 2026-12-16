@@ -538,3 +538,17 @@ html,body{min-height:100%;overflow-x:hidden}
 .ornament-shape-preview .shape-quarter-tr{border-radius:0 100% 0 0}
 .ornament-shape-preview .shape-quarter-bl{border-radius:0 0 0 100%}
 .ornament-shape-preview .shape-quarter-br{border-radius:0 0 100% 0}
+
+.ornament-shape-preview .shape-soft-corner{border-radius:0 0 42% 0}
+.ornament-shape-preview .shape-arc{border-radius:0 0 0 100%}
+.ornament-shape-preview .shape-quarter{border-radius:0 100% 0 0}
+.ornament-shape-preview .shape-round-block{border-radius:28% 28% 0 0}
+.ornament-shape-preview .shape-diagonal{clip-path:polygon(0 0,100% 0,0 100%)}
+.ornament-shape-preview .shape-side-curve{border-radius:0 55% 55% 0}
+.ornament-shape-preview .shape-line{background:transparent;border:4px solid #9baec2}
+.ornament-shape-preview .shape-wave{border-radius:55% 55% 0 0 / 30% 30% 0 0}
+.ornament-shape-preview .shape-triangle-tl{clip-path:polygon(0 0,100% 0,0 100%)}
+.ornament-shape-preview .shape-triangle-tr{clip-path:polygon(0 0,100% 0,100% 100%)}
+.ornament-shape-preview .shape-triangle-bl{clip-path:polygon(0 0,0 100%,100% 100%)}
+.ornament-shape-preview .shape-triangle-br{clip-path:polygon(100% 0,100% 100%,0 100%)}
+.ornament-shape-preview .shape-quarter-circle{border-radius:100% 0 0 0}
