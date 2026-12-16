@@ -158,11 +158,11 @@ function renderTextLayout(sl){
 }
 
 function ornamentSlotsMarkup(sl,interactive=!sharedReadOnly){
-  const template=getOrnamentTemplate(sl.ornamentTemplateId);
-  if(template){
-    const base=`<img class="ornament-template-layer" src="${template.src}" alt="" draggable="false">`;
-    if(template.category==="static")return base;
-    return base+template.slots.map((slot,i)=>{const asset=sl.ornamentSlots?.[i];return `<button class="template-slot slot-${template.id}-${i} ${asset?"filled":""}" data-template-slot="${i}" data-template-id="${template.id}" aria-label="Isi slot ornamen ${i+1}" style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;height:${slot.h}%">${asset?`<img src="${asset.src}" alt="" draggable="false">`:""}</button>`}).join("");
+  const legacy=getOrnamentTemplate(sl.ornamentTemplateId);
+  if(legacy){
+    const map={"upload-1":"collage","upload-2":"quarter-corners","upload-3":"quarter-corners","upload-4":"bottom-pair","upload-5":"triangle-corners","static-1":"outline-frame","static-2":"corners","static-3":"diagonal","static-4":"collage"};
+    const migrated=getLayout(map[legacy.id]||"corners");
+    if(migrated){const slots=migrated.slots;return slots.map((slot,i)=>{const asset=sl.ornamentSlots?.[i],color=asset?.color||"#d6dbe3";return `<button class="ornament-slot shape-${slot.shape||"soft-corner"} ${asset?.src?"filled":""}" data-slot="${i}" data-slot-layout="${migrated.id}" aria-label="Atur ornamen ${i+1}" style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;height:${slot.h}%;--ornament-color:${safe(color)};background:${safe(color)}">${asset?.src?`<img src="${asset.src}" alt="">`:""}</button>`}).join("")}
   }
   if(!sl.ornamentLayout)return "";
   const layout=getLayout(sl.ornamentLayout);if(!layout)return "";
