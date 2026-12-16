@@ -92,9 +92,9 @@ function renderProjects(){
     ${activeMenu===p.id?`<div class="menu"><button data-action="delete" data-id="${p.id}">Hapus</button><button data-action="download" data-id="${p.id}">Download</button><button data-action="share" data-id="${p.id}">Salin link</button></div>`:""}
   </article>`).join(""):`<div class="empty">Belum ada proyek. Tekan tombol Buat untuk memulai presentasi.</div>`}</div></section>`;
   $("#create").onclick=createProject;
-  $$$("[data-open]").forEach(b=>b.onclick=()=>openProject(b.dataset.open));
-  $$$("[data-menu]").forEach(b=>b.onclick=e=>{e.stopPropagation();activeMenu=activeMenu===b.dataset.menu?null:b.dataset.menu;renderProjects()});
-  $$$("[data-action]").forEach(b=>b.onclick=()=>projectAction(b.dataset.action,b.dataset.id));
+  $("[data-open]").forEach(b=>b.onclick=()=>openProject(b.dataset.open));
+  $("[data-menu]").forEach(b=>b.onclick=e=>{e.stopPropagation();activeMenu=activeMenu===b.dataset.menu?null:b.dataset.menu;renderProjects()});
+  $("[data-action]").forEach(b=>b.onclick=()=>projectAction(b.dataset.action,b.dataset.id));
 }
 function previewMarkup(p){
   const sl=p.slides?.[0];
@@ -190,7 +190,7 @@ function chooseTemplateSlot(index,templateId=current().ornamentTemplateId){
 function showTemplateVaultPicker(index,templateId){
   const assets=store.assets||[];
   modal(`<h2>Unggahan Sebelumnya</h2><div class="vault-grid">${assets.length?assets.map(a=>`<button class="vault-item" data-template-vault="${a.id}"><img src="${a.src}" alt=""><small>${safe(a.name)}</small></button>`).join(""):`<p>Belum ada gambar tersimpan.</p>`}</div><button class="secondary" id="templateVaultBack">Kembali</button>`);
-  $$$("[data-template-vault]").forEach(b=>b.onclick=()=>{if(templateId!==current().ornamentTemplateId)return;const a=assets.find(x=>x.id===b.dataset.templateVault);if(!a)return;update(sl=>{sl.ornamentSlots=sl.ornamentSlots||[];sl.ornamentSlots[index]={assetId:a.id,src:a.src}});closeModal()});
+  $("[data-template-vault]").forEach(b=>b.onclick=()=>{if(templateId!==current().ornamentTemplateId)return;const a=assets.find(x=>x.id===b.dataset.templateVault);if(!a)return;update(sl=>{sl.ornamentSlots=sl.ornamentSlots||[];sl.ornamentSlots[index]={assetId:a.id,src:a.src}});closeModal()});
   $("#templateVaultBack").onclick=()=>chooseTemplateSlot(index,templateId);
 }
 function copyOrnamentPackage(){
@@ -217,7 +217,7 @@ function chooseOrnamentSlot(index,layoutId=current().ornamentLayout){
 function showVaultPicker(index,layoutId=current().ornamentLayout){
   const assets=store.assets||[];
   modal(`<h2>Unggahan Sebelumnya</h2><div class="vault-grid">${assets.length?assets.map(a=>`<button class="vault-item" data-vault="${a.id}"><img src="${a.src}" alt=""><small>${safe(a.name)}</small></button>`).join(""):`<p>Belum ada gambar tersimpan. Pilih Upload Baru untuk menambahkan gambar.</p>`}</div><button class="secondary" id="vaultBack">Kembali</button>`);
-  $$$("[data-vault]").forEach(b=>b.onclick=()=>{if(layoutId!==current().ornamentLayout)return;const a=assets.find(x=>x.id===b.dataset.vault);if(!a)return;update(sl=>{sl.ornamentSlots=sl.ornamentSlots||[];sl.ornamentSlots[index]={assetId:a.id,src:a.src}});closeModal()});
+  $("[data-vault]").forEach(b=>b.onclick=()=>{if(layoutId!==current().ornamentLayout)return;const a=assets.find(x=>x.id===b.dataset.vault);if(!a)return;update(sl=>{sl.ornamentSlots=sl.ornamentSlots||[];sl.ornamentSlots[index]={assetId:a.id,src:a.src}});closeModal()});
   $("#vaultBack").onclick=()=>chooseOrnamentSlot(index,layoutId);
 }
 function chooseTextSlot(index){
@@ -226,7 +226,7 @@ function chooseTextSlot(index){
   $("#chooseTextVault").onclick=()=>{
     const assets=store.assets||[];
     modal(`<h2>Unggahan Sebelumnya</h2><div class="vault-grid">${assets.length?assets.map(a=>`<button class="vault-item" data-text-vault="${a.id}"><img src="${a.src}" alt=""><small>${safe(a.name)}</small></button>`).join(""):`<p>Belum ada gambar tersimpan.</p>`}</div><button class="secondary" id="textVaultBack">Kembali</button>`);
-    $$$("[data-text-vault]").forEach(b=>b.onclick=()=>{const a=assets.find(x=>x.id===b.dataset.textVault);if(a)update(sl=>{sl.textLayoutSlots[index]={assetId:a.id,src:a.src}});closeModal()});
+    $("[data-text-vault]").forEach(b=>b.onclick=()=>{const a=assets.find(x=>x.id===b.dataset.textVault);if(a)update(sl=>{sl.textLayoutSlots[index]={assetId:a.id,src:a.src}});closeModal()});
     $("#textVaultBack").onclick=()=>chooseTextSlot(index);
   };
   $("#uploadTextNew").onclick=()=>{closeModal();chooseFiles("text-slot",index)};
@@ -267,20 +267,20 @@ function syncPresentationControls(){const n=$("#presentationCount");if(n)n.textC
 function movePresentation(delta){slideIndex=Math.max(0,Math.min(project.slides.length-1,slideIndex+delta));syncPresentationControls()}
 function bindEditor(){
   $("#projectName").onchange=e=>{project.title=e.target.value.trim()||"Tanpa judul";saveProject()};
-  $$$("[data-slide]").forEach(b=>b.onclick=()=>{slideIndex=+b.dataset.slide;selectedItem=null;renderEditor()});
+  $("[data-slide]").forEach(b=>b.onclick=()=>{slideIndex=+b.dataset.slide;selectedItem=null;renderEditor()});
   $("#addSlideThumb").onclick=addSlide;
   $("#deleteSlide")?.addEventListener("click",deleteSlide);
-  $$$("[data-editor-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.editorTab;selectedItem=null;renderEditor()});
+  $("[data-editor-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.editorTab;selectedItem=null;renderEditor()});
   $$("[data-slot]").forEach(b=>b.onclick=e=>{e.stopPropagation();const layoutId=b.dataset.slotLayout;if(layoutId!==current().ornamentLayout){snapshot();current().ornamentLayout=layoutId;current().ornamentTemplateId=null;current().ornamentSlots=current().ornamentSlots||getLayout(layoutId).slots.map(()=>null);saveProject()}chooseOrnamentSlot(+b.dataset.slot,layoutId)});
-  $$$("[data-template-slot]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.templateId!==current().ornamentTemplateId)return;chooseTemplateSlot(+b.dataset.templateSlot,b.dataset.templateId)});
-  $$$("[data-ornament-template]").forEach(b=>b.onclick=()=>update(sl=>{const t=getOrnamentTemplate(b.dataset.ornamentTemplate);if(!t)return;sl.ornamentTemplateId=t.id;sl.ornamentSlots=t.category==="upload"?t.slots.map(()=>null):[];sl.ornamentLayout=null;sl.ornamentStaticId=t.category==="static"?t.id:null;}));
+  $("[data-template-slot]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.templateId!==current().ornamentTemplateId)return;chooseTemplateSlot(+b.dataset.templateSlot,b.dataset.templateId)});
+  $("[data-ornament-template]").forEach(b=>b.onclick=()=>update(sl=>{const t=getOrnamentTemplate(b.dataset.ornamentTemplate);if(!t)return;sl.ornamentTemplateId=t.id;sl.ornamentSlots=t.category==="upload"?t.slots.map(()=>null):[];sl.ornamentLayout=null;sl.ornamentStaticId=t.category==="static"?t.id:null;}));
   $("#copyOrnamentPackage")?.addEventListener("click",copyOrnamentPackage);
   $("#pasteOrnament")?.addEventListener("click",pasteOrnamentPackage);
   $("#bgUpload")?.addEventListener("click",()=>chooseFiles("background"));
   $$("[data-layout]").forEach(b=>b.onclick=()=>update(sl=>{sl.ornamentLayout=b.dataset.layout;sl.ornamentTemplateId=null;sl.ornamentStaticId=null;sl.ornamentSlots=getLayout(b.dataset.layout).slots.map(slot=>({color:slot.color||"#d6dbe3"}))}));
-  $$$("[data-color]").forEach(b=>b.onclick=()=>{update(s=>s.bg=b.dataset.color)});
+  $("[data-color]").forEach(b=>b.onclick=()=>{update(s=>s.bg=b.dataset.color)});
   $("#bgGradient")?.addEventListener("click",()=>update(s=>s.bg="linear-gradient(135deg,#d9efff,#f6d9ee)"));
-  $$$("[data-preset]").forEach(b=>b.onclick=()=>{const values=[
+  $("[data-preset]").forEach(b=>b.onclick=()=>{const values=[
     "linear-gradient(180deg,#ffc914 0 48%,#ff2118 49% 100%)",
     "linear-gradient(180deg,#6f8df4 0 48%,#063bd5 49% 100%)",
     "linear-gradient(180deg,#f8dcff 0 48%,#df8cf0 49% 100%)",
@@ -292,18 +292,18 @@ function bindEditor(){
     "linear-gradient(180deg,#ffffff 0%,#e9edf4 100%)"
   ];update(sl=>sl.bg=values[+b.dataset.preset])});
 
-  $$$("[data-text-color]").forEach(b=>b.onclick=()=>update(sl=>{sl.titleStyle=sl.titleStyle||{};sl.bodyStyle=sl.bodyStyle||{};sl.titleStyle.color=b.dataset.textColor;sl.bodyStyle.color=b.dataset.textColor}));
+  $("[data-text-color]").forEach(b=>b.onclick=()=>update(sl=>{sl.titleStyle=sl.titleStyle||{};sl.bodyStyle=sl.bodyStyle||{};sl.titleStyle.color=b.dataset.textColor;sl.bodyStyle.color=b.dataset.textColor}));
   $("#customTextColor")?.addEventListener("change",e=>update(sl=>{sl.titleStyle=sl.titleStyle||{};sl.bodyStyle=sl.bodyStyle||{};sl.titleStyle.color=e.target.value;sl.bodyStyle.color=e.target.value}));
   $("#textHighlightToggle")?.addEventListener("change",e=>update(sl=>{sl.textHighlight=sl.textHighlight||{color:"#fff2a8"};sl.textHighlight.enabled=e.target.checked}));
-  $$$("[data-highlight-color]").forEach(b=>b.onclick=()=>update(sl=>{sl.textHighlight=sl.textHighlight||{};sl.textHighlight.enabled=true;sl.textHighlight.color=b.dataset.highlightColor}));
+  $("[data-highlight-color]").forEach(b=>b.onclick=()=>update(sl=>{sl.textHighlight=sl.textHighlight||{};sl.textHighlight.enabled=true;sl.textHighlight.color=b.dataset.highlightColor}));
   $("#customHighlightColor")?.addEventListener("change",e=>update(sl=>{sl.textHighlight=sl.textHighlight||{};sl.textHighlight.enabled=true;sl.textHighlight.color=e.target.value}));
-  $$$("[data-text-layout]").forEach(b=>b.onclick=()=>update(sl=>{
+  $("[data-text-layout]").forEach(b=>b.onclick=()=>update(sl=>{
     const layout=getTextLayout(b.dataset.textLayout);
     sl.textLayout=layout.id;
     sl.textBoxes=layout.boxes.map((box,i)=>({value:box.role==="title"?(sl.title||""):box.role==="body"?(sl.body||""):""}));
     sl.textLayoutSlots=(layout.slots||[]).map(()=>null);
   }));
-  $$$("[data-textbox]").forEach(el=>{
+  $("[data-textbox]").forEach(el=>{
     el.addEventListener("input",()=>{
       const i=+el.dataset.textbox, layout=getTextLayout(current().textLayout);
       current().textBoxes=current().textBoxes||layout.boxes.map(()=>({value:""}));
@@ -315,8 +315,8 @@ function bindEditor(){
       saveProject();
     });
   });
-  $$$("[data-text-slot]").forEach(b=>b.onclick=e=>{e.stopPropagation();chooseTextSlot(+b.dataset.textSlot)});
-  $$$("[data-bg-asset]").forEach(b=>b.onclick=()=>{
+  $("[data-text-slot]").forEach(b=>b.onclick=e=>{e.stopPropagation();chooseTextSlot(+b.dataset.textSlot)});
+  $("[data-bg-asset]").forEach(b=>b.onclick=()=>{
      const a=store.assets.find(x=>x.id===b.dataset.bgAsset);
      if(a)update(sl=>{sl.bg=`url("${a.src}")`;});
    });
@@ -370,7 +370,7 @@ function ensureContrast(preferred,bg){
 function applyTextStyles(){
   if(!project)return;
   const s=current();
-  $$$("[data-textbox]").forEach(el=>{
+  $("[data-textbox]").forEach(el=>{
     const i=+el.dataset.textbox, layout=getTextLayout(s.textLayout||"title-body"), box=layout.boxes[i]||{};
     const role=box.role||"body", style=role==="title"?(s.titleStyle||{}):(s.bodyStyle||{});
     el.style.fontFamily=style.font||"Hanna";
@@ -397,15 +397,15 @@ function addSlide(){snapshot();project.slides.splice(slideIndex+1,0,newSlide());
 function deleteSlide(){if(project.slides.length===1){toast("Proyek harus memiliki minimal satu slide.");return}confirmModal("Hapus slide ini?","Slide yang dihapus tidak dapat dipulihkan setelah proyek disimpan.",()=>{snapshot();project.slides.splice(slideIndex,1);slideIndex=Math.max(0,slideIndex-1);saveProject();renderEditor()})}
 function addOrnament(value){update(s=>s.items.push({id:uid(),type:"ornament",value,x:38,y:28,w:18,h:26,size:54,color:$("#ornColor")?.value||"#777"}));selectedItem=current().items.at(-1).id;bindCanvasItems()}
 function bindCanvasItems(){
-  $$$(".canvas-item").forEach(node=>{
-    node.onclick=e=>{e.stopPropagation();selectedItem=node.dataset.item;$$$(".canvas-item").forEach(n=>n.classList.toggle("selected",n===node))};
+  $(".canvas-item").forEach(node=>{
+    node.onclick=e=>{e.stopPropagation();selectedItem=node.dataset.item;$(".canvas-item").forEach(n=>n.classList.toggle("selected",n===node))};
     let start=null;
     node.onpointerdown=e=>{e.preventDefault();selectedItem=node.dataset.item;node.classList.add("selected");start={x:e.clientX,y:e.clientY,left:parseFloat(node.style.left),top:parseFloat(node.style.top)};node.setPointerCapture(e.pointerId)};
     node.onpointermove=e=>{if(!start)return;let canvas=$("#canvas").getBoundingClientRect();let dx=(e.clientX-start.x)/canvas.width*100,dy=(e.clientY-start.y)/canvas.height*100;node.style.left=Math.max(0,Math.min(94,start.left+dx))+"%";node.style.top=Math.max(0,Math.min(90,start.top+dy))+"%"};
     node.onpointerup=()=>{if(!start)return;let it=current().items.find(x=>x.id===node.dataset.item);if(it){it.x=parseFloat(node.style.left);it.y=parseFloat(node.style.top);saveProject()}start=null};
   });
 }
-function bindSlideDrag(){let dragging=null;$$$(".thumb-wrap").forEach(b=>{b.ondragstart=e=>{dragging=+b.dataset.slideWrap;e.dataTransfer.effectAllowed="move"};b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();let to=+b.dataset.slideWrap;if(dragging===null||dragging===to)return;snapshot();let moved=project.slides.splice(dragging,1)[0];project.slides.splice(to,0,moved);slideIndex=to;dragging=null;saveProject();renderEditor()}})}
+function bindSlideDrag(){let dragging=null;$(".thumb-wrap").forEach(b=>{b.ondragstart=e=>{dragging=+b.dataset.slideWrap;e.dataTransfer.effectAllowed="move"};b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();let to=+b.dataset.slideWrap;if(dragging===null||dragging===to)return;snapshot();let moved=project.slides.splice(dragging,1)[0];project.slides.splice(to,0,moved);slideIndex=to;dragging=null;saveProject();renderEditor()}})}
 function chooseFiles(kind,slotIndex=null){pendingPick={kind,slotIndex};$("#picker").multiple=false;$("#picker").click()}
 $("#picker").onchange=async e=>{
  const files=[...e.target.files], pending=pendingPick; e.target.value="";
@@ -447,12 +447,12 @@ function startPackage(kind){packageDraft={id:uid(),kind,name:kind==='ornament'?'
 function renderPackages(){store.packages=store.packages||[];if(packageDraft){renderPackageStudio();return}$("#app").innerHTML='<section class="page package-page"><div class="project-head"><h2>Buat Paket</h2></div><p class="package-intro">Buat komposisi yang dapat digunakan kembali pada presentasi.</p><div class="package-create-grid"><button id="newOrnamentPackage" class="package-create-card"><b>＋</b><strong>Paket Ornamen</strong><small>Bentuk, slot gambar, gambar tetap</small></button><button id="newTextPackage" class="package-create-card"><b>T</b><strong>Paket Teks</strong><small>Font, kotak teks, slot gambar</small></button></div><h3>Paket tersimpan</h3><div class="saved-package-grid">'+(store.packages.length?store.packages.map(p=>'<article class="saved-package-card"><strong>'+safe(p.name)+'</strong><small>'+(p.kind==='ornament'?'Ornamen':'Teks')+' · '+p.elements.length+' elemen</small><div><button data-edit-package="'+p.id+'">Edit</button><button data-delete-package="'+p.id+'">Hapus</button></div></article>').join(''):'<div class="empty">Belum ada paket.</div>')+'</div></section>';$("#newOrnamentPackage").onclick=()=>startPackage('ornament');$("#newTextPackage").onclick=()=>startPackage('text');$$("[data-edit-package]").forEach(b=>b.onclick=()=>{packageDraft=JSON.parse(JSON.stringify(store.packages.find(p=>p.id===b.dataset.editPackage)));packageSelected=null;renderPackages()});$$("[data-delete-package]").forEach(b=>b.onclick=()=>confirmModal('Hapus paket?','Paket akan dihapus dari daftar pilihan.',()=>{store.packages=store.packages.filter(p=>p.id!==b.dataset.deletePackage);persist();renderPackages()}))}
 function renderPackageStudio(){const p=packageDraft;p.elements=p.elements||[];p.fonts=p.fonts||[];const sel=p.elements.find(e=>e.id===packageSelected);(p.fonts||[]).forEach(f=>{if(!document.fonts.check('12px "'+f.family+'"')){try{const face=new FontFace(f.family,'url('+f.src+')');face.load().then(x=>document.fonts.add(x)).catch(()=>{})}catch{}}});$("#app").innerHTML='<section class="page package-studio"><div class="package-studio-head"><button id="packageBack">← Kembali</button><input id="packageName" value="'+safe(p.name)+'"><button id="savePackage">Simpan Paket</button></div><div class="package-canvas-wrap"><div id="packageCanvas" class="package-canvas">'+p.elements.map(e=>'<div class="package-element type-'+e.type+' shape-'+(e.shape||'rect')+(e.id===packageSelected?' selected':'')+'" data-package-element="'+e.id+'" style="left:'+e.x+'%;top:'+e.y+'%;width:'+e.w+'%;height:'+e.h+'%;background:'+(e.type==='shape'?(e.color||'#c9c9c9'):'transparent')+';'+(e.points?'--package-shape-color:'+(e.color||'#c9c9c9')+';':'')+'">'+(e.type==='fixed-image'||e.src?'<img src="'+e.src+'">':e.type==='placeholder'?'＋':e.type==='text'?safe(e.text):'')+'</div>').join('')+'</div></div><div class="package-toolbar">'+(p.kind==='ornament'?'<button id="addShape">Tambah Bentuk</button><button id="addPlus">Tambah Tanda Plus (+)</button><button id="addFixedImage">Tambah Gambar Unggahan</button>':'<button id="addFont">Tambah Font</button><button id="addText">Tambah Kotak Teks</button><button id="addPlaceholder">Tambah Gambar Unggahan</button>')+'</div>'+(sel?'<div class="package-inspector"><label>X <input type="number" data-prop="x" value="'+sel.x+'"></label><label>Y <input type="number" data-prop="y" value="'+sel.y+'"></label><label>Lebar <input type="number" data-prop="w" value="'+sel.w+'"></label><label>Tinggi <input type="number" data-prop="h" value="'+sel.h+'"></label><label>Bentuk <select data-prop="shape">'+['rect','rounded','circle','ellipse','triangle','arch'].map(x=>'<option '+(sel.shape===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'+(sel.type==='shape'?'<label>Warna <input type="color" data-prop="color" value="'+(sel.color||'#c9c9c9')+'"></label><button id="editShapePoints">Edit Titik Kontur</button>':'')+(sel.type==='text'?'<label>Teks <input data-prop="text" value="'+safe(sel.text)+'"></label><label>Font size <input type="number" data-prop="fontSize" value="'+sel.fontSize+'"></label><label>Font <select data-prop="fontFamily"><option>Arial</option>'+p.fonts.map(f=>'<option>'+safe(f.family)+'</option>').join('')+'</select></label>':'')+'<button id="deletePackageElement">Hapus Elemen</button></div>':'<p class="package-hint">Pilih elemen dan geser langsung pada canvas.</p>')+'</section>';$("#packageBack").onclick=()=>{packageDraft=null;renderPackages()};$("#packageName").oninput=e=>p.name=e.target.value;$("#savePackage").onclick=()=>{if(!p.elements.length){toast('Tambahkan elemen terlebih dahulu.');return}const i=store.packages.findIndex(x=>x.id===p.id);if(i<0)store.packages.unshift(p);else store.packages[i]=p;persist();packageDraft=null;toast('Paket tersimpan.');renderPackages()};const add=(type,extra={})=>{const e={id:uid(),type,x:30,y:25,w:35,h:35,shape:'rect',...extra};p.elements.push(e);packageSelected=e.id;renderPackageStudio()};$("#addShape")?.addEventListener('click',()=>add('shape'));$("#addPlus")?.addEventListener('click',()=>add('placeholder'));$("#addPlaceholder")?.addEventListener('click',()=>add('placeholder'));$("#addText")?.addEventListener('click',()=>add('text',{w:42,h:18,text:'Tulis teks...',fontSize:28}));$("#addFixedImage")?.addEventListener('click',()=>{pendingPick={kind:'package-fixed'};$("#picker").accept='image/*';$("#picker").click()});$("#addFont")?.addEventListener('click',()=>{pendingPick={kind:'package-font'};$("#picker").accept='.ttf,.otf,.woff,.woff2';$("#picker").click()});$$("[data-package-element]").forEach(n=>{n.onclick=()=>{packageSelected=n.dataset.packageElement;renderPackageStudio()};let d=null;n.onpointerdown=e=>{e.preventDefault();d={x:e.clientX,y:e.clientY,l:parseFloat(n.style.left),t:parseFloat(n.style.top)};n.setPointerCapture(e.pointerId)};n.onpointermove=e=>{if(!d)return;const r=$("#packageCanvas").getBoundingClientRect();n.style.left=Math.max(0,Math.min(100-parseFloat(n.style.width),d.l+(e.clientX-d.x)/r.width*100))+'%';n.style.top=Math.max(0,Math.min(100-parseFloat(n.style.height),d.t+(e.clientY-d.y)/r.height*100))+'%'};n.onpointerup=()=>{if(!d)return;const el=p.elements.find(x=>x.id===n.dataset.packageElement);if(el){el.x=parseFloat(n.style.left);el.y=parseFloat(n.style.top)}d=null;persist()};n.onpointercancel=()=>{if(!d)return;const el=p.elements.find(x=>x.id===n.dataset.packageElement);if(el){el.x=parseFloat(n.style.left);el.y=parseFloat(n.style.top)}d=null;persist()}});$(".package-element.selected").forEach(node=>{const h=document.createElement("button");h.type="button";h.className="package-resize-handle";h.setAttribute("aria-label","Ubah ukuran elemen");h.onpointerdown=e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);const start={x:e.clientX,y:e.clientY,w:parseFloat(node.style.width),ht:parseFloat(node.style.height)};const rect=$("#packageCanvas").getBoundingClientRect();const move=ev=>{node.style.width=Math.max(3,Math.min(100-parseFloat(node.style.left),start.w+(ev.clientX-start.x)/rect.width*100))+"%";node.style.height=Math.max(3,Math.min(100-parseFloat(node.style.top),start.ht+(ev.clientY-start.y)/rect.height*100))+"%"};const up=()=>{const el=p.elements.find(x=>x.id===node.dataset.packageElement);if(el){el.w=parseFloat(node.style.width);el.h=parseFloat(node.style.height)}h.removeEventListener("pointermove",move);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);persist()};h.addEventListener("pointermove",move);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)};node.append(h)});
 $$("[data-prop]").forEach(n=>n.onchange=()=>{if(!sel)return;const k=n.dataset.prop;sel[k]=['x','y','w','h','fontSize'].includes(k)?Number(n.value):n.value;renderPackageStudio()});$("#editShapePoints")?.addEventListener('click',()=>{if(!sel)return;sel.points=sel.points||[[0,0],[100,0],[100,100],[0,100]];renderPackageStudio()});
-if(sel?.points){const node=$$('[data-package-element="'+sel.id+'"]');const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","package-point-overlay");svg.setAttribute("viewBox","0 0 100 100");svg.style.setProperty("--package-shape-color",sel.color||"#c9c9c9");svg.innerHTML='<polygon points="'+sel.points.map(pt=>pt.join(",")).join(" ")+'"></polygon>'+sel.points.map((pt,i)=>'<circle data-point-index="'+i+'" cx="'+pt[0]+'" cy="'+pt[1]+'" r="3"></circle>').join("");node.append(svg);$$$("[data-point-index]").forEach(handle=>{handle.onpointerdown=e=>{e.stopPropagation();e.preventDefault();handle.setPointerCapture(e.pointerId);const index=+handle.dataset.pointIndex,rect=node.getBoundingClientRect();const move=ev=>{sel.points[index]=[Math.max(0,Math.min(100,(ev.clientX-rect.left)/rect.width*100)),Math.max(0,Math.min(100,(ev.clientY-rect.top)/rect.height*100))];svg.querySelector("polygon").setAttribute("points",sel.points.map(pt=>pt.join(",")).join(" "));svg.querySelectorAll("circle").forEach((c,j)=>{c.setAttribute("cx",sel.points[j][0]);c.setAttribute("cy",sel.points[j][1])})};const up=()=>{handle.removeEventListener("pointermove",move);handle.removeEventListener("pointerup",up);handle.removeEventListener("pointercancel",up)};handle.addEventListener("pointermove",move);handle.addEventListener("pointerup",up);handle.addEventListener("pointercancel",up)}})}
+if(sel?.points){const node=$$('[data-package-element="'+sel.id+'"]');const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","package-point-overlay");svg.setAttribute("viewBox","0 0 100 100");svg.style.setProperty("--package-shape-color",sel.color||"#c9c9c9");svg.innerHTML='<polygon points="'+sel.points.map(pt=>pt.join(",")).join(" ")+'"></polygon>'+sel.points.map((pt,i)=>'<circle data-point-index="'+i+'" cx="'+pt[0]+'" cy="'+pt[1]+'" r="3"></circle>').join("");node.append(svg);$("[data-point-index]").forEach(handle=>{handle.onpointerdown=e=>{e.stopPropagation();e.preventDefault();handle.setPointerCapture(e.pointerId);const index=+handle.dataset.pointIndex,rect=node.getBoundingClientRect();const move=ev=>{sel.points[index]=[Math.max(0,Math.min(100,(ev.clientX-rect.left)/rect.width*100)),Math.max(0,Math.min(100,(ev.clientY-rect.top)/rect.height*100))];svg.querySelector("polygon").setAttribute("points",sel.points.map(pt=>pt.join(",")).join(" "));svg.querySelectorAll("circle").forEach((c,j)=>{c.setAttribute("cx",sel.points[j][0]);c.setAttribute("cy",sel.points[j][1])})};const up=()=>{handle.removeEventListener("pointermove",move);handle.removeEventListener("pointerup",up);handle.removeEventListener("pointercancel",up)};handle.addEventListener("pointermove",move);handle.addEventListener("pointerup",up);handle.addEventListener("pointercancel",up)}})}
 $("#deletePackageElement")?.addEventListener('click',()=>{p.elements=p.elements.filter(e=>e.id!==packageSelected);packageSelected=null;renderPackageStudio()})}
 function renderUploads(){
   $("#app").innerHTML=`<section class="page"><div class="project-head"><h2>Unggahan</h2></div><div class="asset-grid">${store.assets.length?store.assets.map(a=>`<article class="asset-card"><img src="${a.src}" alt="${safe(a.name)}"><small>${safe(a.name)}</small><button class="more" data-asset-menu="${a.id}">⋮</button>${activeMenu===a.id?`<div class="menu"><button data-delete-asset="${a.id}">Hapus</button></div>`:""}</article>`).join(""):`<div class="empty">Belum ada gambar. Unggah gambar saat mengedit proyek, dan gambar akan muncul di sini.</div>`}</div></section>`;
-  $$$("[data-asset-menu]").forEach(b=>b.onclick=()=>{activeMenu=activeMenu===b.dataset.assetMenu?null:b.dataset.assetMenu;renderUploads()});
-  $$$("[data-delete-asset]").forEach(b=>b.onclick=()=>confirmModal("Hapus unggahan?","Gambar ini akan dihapus dari galeri unggahan. Gambar yang sudah ditempel di slide tidak otomatis terhapus.",()=>{store.assets=store.assets.filter(a=>a.id!==b.dataset.deleteAsset);persist();activeMenu=null;renderUploads()}));
+  $("[data-asset-menu]").forEach(b=>b.onclick=()=>{activeMenu=activeMenu===b.dataset.assetMenu?null:b.dataset.assetMenu;renderUploads()});
+  $("[data-delete-asset]").forEach(b=>b.onclick=()=>confirmModal("Hapus unggahan?","Gambar ini akan dihapus dari galeri unggahan. Gambar yang sudah ditempel di slide tidak otomatis terhapus.",()=>{store.assets=store.assets.filter(a=>a.id!==b.dataset.deleteAsset);persist();activeMenu=null;renderUploads()}));
 }
 function projectAction(action,id){let p=store.projects.find(x=>x.id===id);if(!p)return;activeMenu=null;if(action==="delete")confirmModal("Yakin untuk menghapus?","Proyek ini dan seluruh slide di dalamnya akan dihapus.",()=>{store.projects=store.projects.filter(x=>x.id!==id);persist();renderProjects()});if(action==="download"){project=p;downloadProjectMenu()}if(action==="share"){project=p;shareModal()}}
 function downloadProjectMenu(){modal(`<h2>Download presentasi</h2><p>Pilih format file untuk proyek “${safe(project.title)}”.</p><button id="cardPdf">Download PDF</button><button id="cardPptx">Download PPTX</button><button class="secondary" id="cancelModal">Batal</button>`);$("#cardPdf").onclick=downloadPDF;$("#cardPptx").onclick=downloadPPTX;$("#cancelModal").onclick=closeModal}
