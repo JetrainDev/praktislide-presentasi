@@ -169,10 +169,10 @@ function ornamentSlotsMarkup(sl,interactive=!sharedReadOnly){
   return layout.slots.map((slot,i)=>{const asset=sl.ornamentSlots?.[i],color=asset?.color||slot.color||"#d6dbe3";return `<button class="ornament-slot shape-${slot.shape||"soft-corner"} layout-${layout.id} ${asset?.src?"filled":""}" data-slot="${i}" data-slot-layout="${layout.id}" aria-label="Atur ornamen ${i+1}" style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;height:${slot.h}%;--ornament-color:${safe(color)};background:${safe(color)}">${asset?.src?`<img src="${asset.src}" alt="">`:""}</button>`}).join("");
 }
 function ornamentThumbMarkup(sl){
-  const template=getOrnamentTemplate(sl.ornamentTemplateId);
-  if(template)return `<img class="thumb-ornament-template" src="${template.src}" alt="">`+(template.category==="upload"?template.slots.map((slot,i)=>{const a=sl.ornamentSlots?.[i];return a?`<img class="thumb-ornament-fill slot-${template.id}-${i}" src="${a.src}" style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;height:${slot.h}%">`:""}).join(""):"");
-  const layout=getLayout(sl.ornamentLayout);if(!layout)return "";
-  return layout.slots.map((slot,i)=>{const a=sl.ornamentSlots?.[i];return `<span class="thumb-slot shape-${slot.shape||"soft-corner"}" style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;height:${slot.h}%">${a?`<img src="${a.src}">`:"＋"}</span>`}).join("");
+  const legacy=getOrnamentTemplate(sl.ornamentTemplateId);
+  const map={"upload-1":"collage","upload-2":"quarter-corners","upload-3":"quarter-corners","upload-4":"bottom-pair","upload-5":"triangle-corners","static-1":"outline-frame","static-2":"corners","static-3":"diagonal","static-4":"collage"};
+  const layout=legacy?getLayout(map[legacy.id]||"corners"):getLayout(sl.ornamentLayout);if(!layout)return "";
+  return layout.slots.map((slot,i)=>{const a=sl.ornamentSlots?.[i],color=a?.color||"#d6dbe3";return `<span class="thumb-slot shape-${slot.shape||"soft-corner"}" style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;height:${slot.h}%;background:${safe(color)}">${a?.src?`<img src="${a.src}">`:""}</span>`}).join("");
 }
 function chooseTemplateSlot(index,templateId=current().ornamentTemplateId){
   if(templateId!==current().ornamentTemplateId)return;
@@ -267,7 +267,7 @@ function bindEditor(){
   $("#addSlideThumb").onclick=addSlide;
   $("#deleteSlide")?.addEventListener("click",deleteSlide);
   $$("[data-editor-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.editorTab;selectedItem=null;renderEditor()});
-  $$("[data-slot]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.slotLayout!==current().ornamentLayout)return;chooseOrnamentSlot(+b.dataset.slot,b.dataset.slotLayout)});
+  $("[data-slot]").forEach(b=>b.onclick=e=>{e.stopPropagation();const layoutId=b.dataset.slotLayout;if(layoutId!==current().ornamentLayout){snapshot();current().ornamentLayout=layoutId;current().ornamentTemplateId=null;current().ornamentSlots=current().ornamentSlots||getLayout(layoutId).slots.map(()=>null);saveProject()}chooseOrnamentSlot(+b.dataset.slot,layoutId)});
   $$("[data-template-slot]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.templateId!==current().ornamentTemplateId)return;chooseTemplateSlot(+b.dataset.templateSlot,b.dataset.templateId)});
   $$("[data-ornament-template]").forEach(b=>b.onclick=()=>update(sl=>{const t=getOrnamentTemplate(b.dataset.ornamentTemplate);if(!t)return;sl.ornamentTemplateId=t.id;sl.ornamentSlots=t.category==="upload"?t.slots.map(()=>null):[];sl.ornamentLayout=null;sl.ornamentStaticId=t.category==="static"?t.id:null;}));
   $("#copyOrnamentPackage")?.addEventListener("click",copyOrnamentPackage);
