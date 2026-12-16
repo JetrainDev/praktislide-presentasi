@@ -400,7 +400,7 @@ html,body{min-height:100%;overflow-x:hidden}
 .ornament-slot.shape-line{background:transparent!important;border:4px solid #c9c9c9!important;border-radius:2px!important}
 .ornament-slot.shape-line span{display:none}
 .ornament-slot.shape-wave{clip-path:none;border-radius:50% 50% 0 0 / 24% 24% 0 0!important}
-.ornament-slot.filled{background:transparent!important;border:0!important;clip-path:none!important;border-radius:0!important}
+.ornament-slot.filled{background:transparent!important;border:0!important}
 .ornament-slot.filled img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb-slot.shape-soft-corner{border-radius:0 0 34% 0}
 .thumb-slot.shape-arc{border-radius:0 0 0 70%}
@@ -506,3 +506,22 @@ html,body{min-height:100%;overflow-x:hidden}
 .canvas .slide-package-instance .package-slide-element{z-index:3}
 .canvas .slide-package-instance .package-text{z-index:6}
 .canvas .slide-package-instance .package-placeholder{z-index:4}
+
+/* Ornament choices are native vector shapes; no external ornament PNG files are required. */
+.ornament-shape-preview{position:relative;display:block;width:100%;height:68px;background:#f1f4f8;border:1px solid #dce2ea;overflow:hidden}
+.ornament-shape-preview i{position:absolute;display:block;background:#9baec2}
+.ornament-shape-choice{display:flex;flex-direction:column;gap:5px;padding:8px}
+.ornament-shape-choice.selected{outline:2px solid #3478d4}
+.ornament-slot{background:var(--ornament-color,#d6dbe3);border:0;overflow:hidden;z-index:3}
+.ornament-slot:not(.filled) span{display:none}
+.ornament-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.ornament-slot.filled{background:transparent!important}
+.ornament-slot.shape-quarter-circle{border-radius:100% 0 0 0!important}
+.ornament-slot.shape-triangle-tl{clip-path:polygon(0 0,100% 0,0 100%)}
+.ornament-slot.shape-triangle-tr{clip-path:polygon(0 0,100% 0,100% 100%)}
+.ornament-slot.shape-triangle-bl{clip-path:polygon(0 0,0 100%,100% 100%)}
+.ornament-slot.shape-triangle-br{clip-path:polygon(100% 0,100% 100%,0 100%)}
+.ornament-slot.shape-frame{background:transparent!important;border:clamp(4px,.9vw,12px) solid var(--ornament-color,#d6dbe3)!important;border-radius:10px!important}
+.ornament-color-picker{display:flex;align-items:center;gap:12px;padding:10px 0}
+.ornament-color-picker label{display:flex;align-items:center;gap:8px}
+.ornament-color-picker input{width:46px;height:36px;border:0;background:none}
