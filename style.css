@@ -552,3 +552,21 @@ html,body{min-height:100%;overflow-x:hidden}
 .ornament-shape-preview .shape-triangle-bl{clip-path:polygon(0 0,0 100%,100% 100%)}
 .ornament-shape-preview .shape-triangle-br{clip-path:polygon(100% 0,100% 100%,0 100%)}
 .ornament-shape-preview .shape-quarter-circle{border-radius:100% 0 0 0}
+
+/* Interaction reliability fixes: keep all gallery and package controls reachable. */
+.package-canvas{isolation:isolate;position:relative;touch-action:none;user-select:none}
+.package-element{min-width:18px;min-height:18px;touch-action:none;pointer-events:auto}
+.package-element.selected{z-index:20;outline:2px solid #287bd0;outline-offset:2px}
+.package-element:has(.package-point-overlay){clip-path:none!important}
+.package-point-overlay{z-index:30;overflow:visible;pointer-events:none}
+.package-point-overlay polygon{pointer-events:none}
+.package-point-overlay circle{pointer-events:all;touch-action:none}
+.package-studio{padding-bottom:120px}
+.package-inspector input,.package-inspector select{max-width:100px;min-width:65px;padding:7px;border:1px solid #b8c1cd;border-radius:5px;background:#fff;color:#222}
+.package-inspector button,.package-studio-head button{cursor:pointer;touch-action:manipulation}
+.gallery .choice{cursor:pointer;pointer-events:auto}
+.ornament-shape-choice .ornament-shape-preview{pointer-events:none}
+.canvas-background{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.canvas-background img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ornament-slot{pointer-events:auto}
+.text-layout-box{z-index:5}
