@@ -8,7 +8,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .project-name{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#222;font-size:clamp(16px,3vw,24px)}
 .project-name:not([readonly]){border-bottom:1px solid #777}
 .tools{display:flex;gap:4px;align-items:center}.tools button{border:0;background:#fff;color:#222;font-size:25px;padding:5px 8px}.tools .export{border:2px solid #222;font-size:16px;padding:7px 12px}
-.page{padding:0 16px 110px;max-width:1280px;margin:auto}.hero{height:auto;aspect-ratio:4/1;background:#eaf6ff url("assets/banner.png") center/100% 100% no-repeat;margin:0 -16px 22px}
+.page{padding:0 16px 110px;max-width:1280px;margin:auto}.hero{height:auto;aspect-ratio:4/1;background:#eaf6ff url("banner.png") center/100% 100% no-repeat;margin:0 -16px 22px}
 .project-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px}.project-head h2{font-size:23px;margin:0}
 .create{background:#fff;color:#222;border:0;border-radius:5px;min-width:116px;min-height:72px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:23px}.create b{font-size:38px;font-weight:400}
 .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
