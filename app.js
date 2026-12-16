@@ -465,7 +465,7 @@ function shareModal(){
   $("#copyShare").onclick=async()=>{
     const button=$("#copyShare");button.disabled=true;button.textContent="Membuat link…";
     try{
-      const response=await fetch("https://rbqhyovqcdlzfnoeruet.supabase.co/functions/v1/short-links",{
+      const response=await fetch("https://rbqhyovqcdlzfnoeruet.supabase.co/functions/v1/share-project",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({project,mode:$("#shareMode").value})
       });
       const result=await response.json();
@@ -581,7 +581,7 @@ async function bootSharedLink(){
   const code=params.get("s");
   if(code){
     try{
-      const response=await fetch("https://rbqhyovqcdlzfnoeruet.supabase.co/functions/v1/short-links?code="+encodeURIComponent(code));
+      const response=await fetch("https://rbqhyovqcdlzfnoeruet.supabase.co/functions/v1/share-project?code="+encodeURIComponent(code));
       const result=await response.json();
       if(!response.ok||!result.project)throw new Error(result.error||"Link tidak ditemukan");
       project=result.project;page="editor";sharedReadOnly=result.mode!=="edit";
