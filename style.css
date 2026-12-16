@@ -26,7 +26,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .menu{position:absolute;right:5px;top:42px;z-index:6;background:#fff;color:#222;box-shadow:0 4px 18px #0005;border-radius:5px;min-width:150px;padding:5px}
 .menu button{display:block;width:100%;text-align:left;border:0;background:#fff;color:#222;padding:10px;font-size:16px}.menu button:hover{background:#eee}
 .empty{padding:35px 12px;text-align:center;color:#bbb;grid-column:1/-1}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#202020;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:8px 9px max(8px,env(safe-area-inset-bottom));z-index:9}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#202020;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:8px 9px max(8px,env(safe-area-inset-bottom));z-index:9}
 .bottom-nav button{border:0;background:#fff;color:#222;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:27px;border-radius:3px}.bottom-nav button span{font-size:15px}
 .bottom-nav button svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bottom-nav button.active{outline:3px solid #a8d7ff;outline-offset:-3px}
