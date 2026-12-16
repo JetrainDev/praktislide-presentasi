@@ -25,7 +25,7 @@ const ornamentLayouts = [
     {x:0,y:0,w:18,h:30,shape:"diagonal"},{x:82,y:70,w:18,h:30,shape:"quarter"}]}
 ];
 ornamentLayouts.push(
- {id:"quarter-corners",name:"¼ Bulat di Empat Sudut",slots:[{x:0,y:0,w:22,h:24,shape:"quarter-circle"},{x:78,y:0,w:22,h:24,shape:"quarter-circle"},{x:0,y:76,w:22,h:24,shape:"quarter-circle"},{x:78,y:76,w:22,h:24,shape:"quarter-circle"}]},
+ {id:"quarter-corners",name:"¼ Bulat di Empat Sudut",slots:[{x:0,y:0,w:22,h:24,shape:"quarter-tl"},{x:78,y:0,w:22,h:24,shape:"quarter-tr"},{x:0,y:76,w:22,h:24,shape:"quarter-bl"},{x:78,y:76,w:22,h:24,shape:"quarter-br"}]},
  {id:"triangle-corners",name:"Segitiga Empat Sudut",slots:[{x:0,y:0,w:22,h:24,shape:"triangle-tl"},{x:78,y:0,w:22,h:24,shape:"triangle-tr"},{x:0,y:76,w:22,h:24,shape:"triangle-bl"},{x:78,y:76,w:22,h:24,shape:"triangle-br"}]},
  {id:"bottom-pair",name:"Dua Sudut Bawah",slots:[{x:0,y:78,w:26,h:22,shape:"round-block"},{x:74,y:78,w:26,h:22,shape:"round-block"}]},
  {id:"outline-frame",name:"Bingkai Garis",slots:[{x:3,y:3,w:94,h:5,shape:"line"},{x:3,y:92,w:94,h:5,shape:"line"},{x:3,y:3,w:5,h:94,shape:"line"},{x:92,y:3,w:5,h:94,shape:"line"}]},
