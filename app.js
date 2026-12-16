@@ -24,6 +24,13 @@ const ornamentLayouts = [
   {id:"asym",name:"Asimetris",slots:[
     {x:0,y:0,w:18,h:30,shape:"diagonal"},{x:82,y:70,w:18,h:30,shape:"quarter"}]}
 ];
+ornamentLayouts.push(
+ {id:"quarter-corners",name:"¼ Bulat di Empat Sudut",slots:[{x:0,y:0,w:22,h:24,shape:"quarter-circle"},{x:78,y:0,w:22,h:24,shape:"quarter-circle"},{x:0,y:76,w:22,h:24,shape:"quarter-circle"},{x:78,y:76,w:22,h:24,shape:"quarter-circle"}]},
+ {id:"triangle-corners",name:"Segitiga Empat Sudut",slots:[{x:0,y:0,w:22,h:24,shape:"triangle-tl"},{x:78,y:0,w:22,h:24,shape:"triangle-tr"},{x:0,y:76,w:22,h:24,shape:"triangle-bl"},{x:78,y:76,w:22,h:24,shape:"triangle-br"}]},
+ {id:"bottom-pair",name:"Dua Sudut Bawah",slots:[{x:0,y:78,w:26,h:22,shape:"round-block"},{x:74,y:78,w:26,h:22,shape:"round-block"}]},
+ {id:"outline-frame",name:"Bingkai Garis",slots:[{x:3,y:3,w:94,h:5,shape:"line"},{x:3,y:92,w:94,h:5,shape:"line"},{x:3,y:3,w:5,h:94,shape:"line"},{x:92,y:3,w:5,h:94,shape:"line"}]},
+ {id:"soft-bottom",name:"Lengkung Bawah",slots:[{x:0,y:84,w:42,h:16,shape:"wave"},{x:58,y:84,w:42,h:16,shape:"wave"}]}
+);
 const ornamentTemplates = [
  {id:"upload-1",category:"upload",name:"Sudut Tumpuk",src:"assets/ornaments/upload-template-1.png",slots:[{x:82,y:0,w:18,h:24},{x:0,y:76,w:9,h:24},{x:76,y:76,w:18,h:24}]},
  {id:"upload-2",category:"upload",name:"Sudut Bulat",src:"assets/ornaments/upload-template-2.png",slots:[{x:0,y:0,w:10,h:19},{x:90,y:0,w:10,h:19},{x:0,y:81,w:10,h:19},{x:90,y:81,w:10,h:19}]},
@@ -159,7 +166,7 @@ function ornamentSlotsMarkup(sl,interactive=!sharedReadOnly){
   }
   if(!sl.ornamentLayout)return "";
   const layout=getLayout(sl.ornamentLayout);if(!layout)return "";
-  return layout.slots.map((slot,i)=>{const asset=sl.ornamentSlots?.[i];return `<button class="ornament-slot shape-${slot.shape||"soft-corner"} layout-${layout.id} ${asset?"filled":""}" data-slot="${i}" data-slot-layout="${layout.id}" aria-label="Isi slot ornamen ${i+1}" style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;height:${slot.h}%">${asset?`<img src="${asset.src}" alt="">`:`<span>＋</span>`}</button>`}).join("");
+  return layout.slots.map((slot,i)=>{const asset=sl.ornamentSlots?.[i],color=asset?.color||slot.color||"#d6dbe3";return `<button class="ornament-slot shape-${slot.shape||"soft-corner"} layout-${layout.id} ${asset?.src?"filled":""}" data-slot="${i}" data-slot-layout="${layout.id}" aria-label="Atur ornamen ${i+1}" style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;height:${slot.h}%;--ornament-color:${safe(color)};background:${safe(color)}">${asset?.src?`<img src="${asset.src}" alt="">`:""}</button>`}).join("");
 }
 function ornamentThumbMarkup(sl){
   const template=getOrnamentTemplate(sl.ornamentTemplateId);
@@ -195,9 +202,11 @@ function pasteOrnamentPackage(){
 function chooseOrnamentSlot(index,layoutId=current().ornamentLayout){
   if(layoutId!==current().ornamentLayout)return;
   const existing=current().ornamentSlots?.[index];
-  modal(`<h2>Isi slot ornamen ${index+1}</h2><p>Pilih gambar dari gudang gambar atau unggah gambar baru.</p><button id="chooseVault">Pilih dari Unggahan Sebelumnya</button><button id="uploadNew">Upload Baru</button><button class="secondary" id="removeSlot" ${existing?"":"disabled"}>Kosongkan slot</button><button class="secondary" id="cancelSlot">Batal</button>`);
+  const color=existing?.color||getLayout(layoutId)?.slots[index]?.color||"#d6dbe3";
+  modal(`<h2>Atur bentuk ornamen ${index+1}</h2><p>Pilih warna atau isi bentuk dengan gambar. Gambar akan mengikuti kontur bentuk.</p><div class="ornament-color-picker"><label>Warna bentuk <input type="color" id="ornamentColor" value="${color}"></label><button id="applyOrnamentColor">Terapkan Warna</button></div><button id="chooseVault">Pilih dari Unggahan Sebelumnya</button><button id="uploadNew">Unggah Gambar</button><button class="secondary" id="removeSlot" ${existing?"":"disabled"}>Kosongkan bentuk</button><button class="secondary" id="cancelSlot">Batal</button>`);
   $("#chooseVault").onclick=()=>showVaultPicker(index,layoutId);
   $("#uploadNew").onclick=()=>{closeModal();chooseFiles("ornament-slot",index)};
+  $("#applyOrnamentColor").onclick=()=>{const value=$("#ornamentColor").value;update(sl=>{sl.ornamentSlots=sl.ornamentSlots||[];sl.ornamentSlots[index]={color:value}});closeModal()};
   $("#removeSlot").onclick=()=>{if(!existing)return;update(sl=>{sl.ornamentSlots[index]=null});closeModal()};
   $("#cancelSlot").onclick=closeModal;
 }
@@ -233,9 +242,10 @@ function textPreview(layout){
 function ornamentGalleryMarkup(s){
   return `<div class="ornament-template-grid">
     <button class="choice ornament-template-choice paste-ornament-tile" id="pasteOrnament" ${copiedOrnamentPackage?"":"disabled"} aria-label="Tempel paket ornamen"><span class="paste-tile-icon">＋</span><small>Tempel</small></button>
-    ${ornamentTemplates.map(t=>`<button class="choice ornament-template-choice ${s.ornamentTemplateId===t.id?"selected":""}" data-ornament-template="${t.id}" data-template-kind="${t.category}"><img src="${t.src}" alt=""><small>${t.name}</small></button>`).join("")}
+    ${ornamentLayouts.map(t=>`<button class="choice layout-choice ornament-shape-choice ${s.ornamentLayout===t.id?"selected":""}" data-layout="${t.id}">${ornamentShapePreview(t)}<small>${t.name}</small></button>`).join("")}
   </div>`;
 }
+function ornamentShapePreview(layout){return `<span class="ornament-shape-preview">${layout.slots.map(slot=>`<i class="shape-${slot.shape||"soft-corner"}" style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;height:${slot.h}%"></i>`).join("")}</span>`}
 function textControlsMarkup(s){
   const color=s.titleStyle?.color||s.bodyStyle?.color||"#202020",hi=s.textHighlight||{enabled:false,color:"#fff2a8"};
   const colors=["#202020","#ffffff","#e53935","#1565c0","#00897b","#8e24aa","#f9a825","#ef6c00"];
@@ -263,7 +273,7 @@ function bindEditor(){
   $("#copyOrnamentPackage")?.addEventListener("click",copyOrnamentPackage);
   $("#pasteOrnament")?.addEventListener("click",pasteOrnamentPackage);
   $("#bgUpload")?.addEventListener("click",()=>chooseFiles("background"));
-  $$("[data-layout]").forEach(b=>b.onclick=()=>update(sl=>{sl.ornamentLayout=b.dataset.layout;sl.ornamentTemplateId=null;sl.ornamentStaticId=null;sl.ornamentSlots=getLayout(b.dataset.layout).slots.map(()=>null)}));
+  $("[data-layout]").forEach(b=>b.onclick=()=>update(sl=>{sl.ornamentLayout=b.dataset.layout;sl.ornamentTemplateId=null;sl.ornamentStaticId=null;sl.ornamentSlots=getLayout(b.dataset.layout).slots.map(slot=>({color:slot.color||"#d6dbe3"}))}));
   $$("[data-color]").forEach(b=>b.onclick=()=>{update(s=>s.bg=b.dataset.color)});
   $("#bgGradient")?.addEventListener("click",()=>update(s=>s.bg="linear-gradient(135deg,#d9efff,#f6d9ee)"));
   $$("[data-preset]").forEach(b=>b.onclick=()=>{const values=[
