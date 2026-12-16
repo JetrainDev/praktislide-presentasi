@@ -525,3 +525,16 @@ html,body{min-height:100%;overflow-x:hidden}
 .ornament-color-picker{display:flex;align-items:center;gap:12px;padding:10px 0}
 .ornament-color-picker label{display:flex;align-items:center;gap:8px}
 .ornament-color-picker input{width:46px;height:36px;border:0;background:none}
+
+.package-point-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.package-point-overlay polygon{fill:var(--package-shape-color,#c9c9c9);stroke:#2678d5;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.package-point-overlay circle{fill:#fff;stroke:#1769c2;stroke-width:1.8;vector-effect:non-scaling-stroke;pointer-events:all;cursor:grab}
+.package-element:has(.package-point-overlay){background:transparent!important;overflow:visible}
+.ornament-slot.shape-quarter-tl{border-radius:100% 0 0 0!important}
+.ornament-slot.shape-quarter-tr{border-radius:0 100% 0 0!important}
+.ornament-slot.shape-quarter-bl{border-radius:0 0 0 100%!important}
+.ornament-slot.shape-quarter-br{border-radius:0 0 100% 0!important}
+.ornament-shape-preview .shape-quarter-tl{border-radius:100% 0 0 0}
+.ornament-shape-preview .shape-quarter-tr{border-radius:0 100% 0 0}
+.ornament-shape-preview .shape-quarter-bl{border-radius:0 0 0 100%}
+.ornament-shape-preview .shape-quarter-br{border-radius:0 0 100% 0}
